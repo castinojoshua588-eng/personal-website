@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- ============ 1. HERO ============ -->
+<section id="home" class="hero">
+  <div class="container hero-grid">
+    <div class="hero-text reveal">
+      <p class="hero-eyebrow">👋 Hello, welcome to my portfolio</p>
+      <h1>Hi, I'm <span class="accent">Joshua Jay Castino.</span></h1>
+      <p class="hero-subtitle">Building Digital Experiences Through Code and Innovation.</p>
+      <p class="hero-role"><span id="typingText" class="typing"></span><span class="caret">|</span></p>
+      <p class="hero-intro">I'm a BSIT student at Visayas State University Alangalang, Leyte, Philippines, and an aspiring software developer. I build web systems and AI-powered tools that solve real problems for students and communities — one line of code at a time.</p>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn btn-primary">View My Projects</a>
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
+      </div>
+      <div class="hero-badges">
+        <span class="badge">📍 Leyte, Philippines</span>
+        <span class="badge">🎓 BSIT Student — VSU Alangalang</span>
+        <span class="badge">💛 Hufflepuff — IT Month 2026</span>
+      </div>
+    </div>
+    <div class="hero-photo reveal">
+      <div class="photo-frame">
+        <img src="{{ url_for('static', filename='images/profile.jpg') }}" alt="Joshua Jay Castino — Hufflepuff, IT Month 2026" class="profile-img">
+        <div class="photo-caption glass">Joshua Jay Castino<br><span class="muted">BSIT Student · Aspiring Software Developer</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. ABOUT ============ -->
+<section id="about" class="section">
+  <div class="container">
+    <h2 class="section-title reveal">About <span class="accent">Me</span></h2>
+    <p class="section-sub reveal">A student developer from Leyte, learning by building.</p>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I'm <strong>Joshua Jay Castino</strong>, a Bachelor of Science in Information Technology (BSIT) student at <strong>Visayas State University Alangalang</strong> in Leyte, Philippines.</p>
+        <p>My passion is programming and technology — turning ideas into working systems people can actually use. I enjoy learning how things work under the hood, from a Python class to a full Flask web app with a database.</p>
+        <p>I'm especially interested in <strong>Artificial Intelligence</strong>, <strong>Web Development</strong>, <strong>Python</strong>, and <strong>Software Engineering</strong>. My goal is to become a professional software developer and build tools that help students and communities in remote areas.</p>
+        <p>When I'm not coding, I'm training, editing videos, or working on school projects with my classmates.</p>
+        <p><strong>Hobbies:</strong> Web Development.</p>
+      </div>
+      <div class="stats reveal">
+        <div class="stat-card glass"><span class="stat-num" data-count="2">0</span><p>Published projects in this portfolio</p></div>
+        <div class="stat-card glass"><span class="stat-num" data-count="12">0</span><p>Technologies in my stack</p></div>
+        <div class="stat-card glass"><span class="stat-num" data-count="2">0</span><p>Flask systems built</p></div>
+        <div class="stat-card glass"><span class="stat-num" data-count="1">0</span><p>IT Month house — Hufflepuff</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. PROJECTS ============ -->
+<section id="projects" class="section">
+  <div class="container">
+    <h2 class="section-title reveal">My <span class="accent">Projects</span></h2>
+    <p class="section-sub reveal">Live systems you can try right now — only published projects are listed here.</p>
+    <div class="filters reveal" role="group" aria-label="Filter projects">
+      <button class="filter-btn active" data-filter="All">All</button>
+      <button class="filter-btn" data-filter="AI">AI</button>
+      <button class="filter-btn" data-filter="Web">Web</button>
+      <button class="filter-btn" data-filter="System">System</button>
+    </div>
+    <div class="projects-grid" id="projectsGrid">
+      {% for p in projects %}
+      <article class="project-card glass reveal" data-category="{{ p.category }}" data-slug="{{ p.slug }}">
+        <div class="project-cover" style="background: {{ p.gradient }}">
+          <span class="project-initials">{{ p.title[0] }}</span>
+          <span class="status-badge status-{{ p.status|lower|replace(' ', '-') }}">{{ p.status }}</span>
+        </div>
+        <div class="project-body">
+          <h3>{{ p.title }}</h3>
+          <p class="muted">{{ p.description }}</p>
+          <div class="tech-tags">
+            {% for t in p.tech %}<span class="tech-tag">{{ t }}</span>{% endfor %}
+          </div>
+          <div class="project-actions">
+            <button class="btn btn-primary btn-sm view-details" data-slug="{{ p.slug }}">View Details</button>
+            {% if p.demo_url %}<a class="btn btn-outline btn-sm" href="{{ p.demo_url }}" target="_blank" rel="noopener">Live Demo</a>
+            {% else %}<span class="btn btn-sm btn-disabled" title="Demo link coming soon">Demo: Coming soon</span>{% endif %}
+            {% if p.github_url %}<a class="btn btn-outline btn-sm" href="{{ p.github_url }}" target="_blank" rel="noopener">GitHub</a>
+            {% else %}<span class="btn btn-sm btn-disabled" title="GitHub link coming soon">GitHub: Coming soon</span>{% endif %}
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="muted small reveal" style="margin-top:1rem">Only published projects appear here. More projects will show up as they go live.</p>
+  </div>
+</section>
+
+<!-- ============ 4. TECH STACK ============ -->
+<section id="stack" class="section">
+  <div class="container">
+    <h2 class="section-title reveal">My <span class="accent">Tech Stack</span></h2>
+    <p class="section-sub reveal">The tools I use to build.</p>
+    <div class="tech-grid reveal">
+      {% for name, color in tech_stack %}
+      <div class="tech-item glass" style="--tech-color: {{ color }}">
+        <span class="tech-dot"></span>
+        <span class="tech-name">{{ name }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. SKILLS ============ -->
+<section id="skills" class="section">
+  <div class="container">
+    <h2 class="section-title reveal">My <span class="accent">Skills</span></h2>
+    <p class="section-sub reveal">What I can do — and what I'm still improving.</p>
+    <div class="skills-grid">
+      {% for group, items in skills %}
+      <div class="skill-group glass reveal">
+        <h3>{{ group }}</h3>
+        {% for name, level in items %}
+        <div class="skill-row">
+          <div class="skill-label"><span>{{ name }}</span><span class="muted">{{ level }}%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-level="{{ level }}"></div></div>
+        </div>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. ACHIEVEMENTS ============ -->
+<section id="achievements" class="section">
+  <div class="container">
+    <h2 class="section-title reveal">My <span class="accent">Achievements</span></h2>
+    <p class="section-sub reveal">Real milestones — and room for the next ones.</p>
+    <div class="achievements-grid">
+      {% for a in achievements %}
+      <article class="achievement-card glass reveal {% if a.placeholder %}placeholder-card{% endif %}">
+        <span class="ach-tag">{{ a.tag }}</span>
+        <h3>{{ a.title }}</h3>
+        <p class="muted">{{ a.detail }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. GALLERY ============ -->
+<section id="gallery" class="section">
+  <div class="container">
+    <h2 class="section-title reveal">My <span class="accent">Gallery</span></h2>
+    <p class="section-sub reveal">School activities, IT events, and building in progress.</p>
+    <div class="gallery-grid">
+      {% for g in gallery %}
+      {% if g.src %}
+      <figure class="gallery-item reveal">
+        <img src="{{ url_for('static', filename=g.src) }}" alt="{{ g.caption }}" loading="lazy">
+        <figcaption>{{ g.caption }}</figcaption>
+      </figure>
+      {% else %}
+      <figure class="gallery-item gallery-placeholder reveal">
+        <div class="placeholder-tile">📷</div>
+        <figcaption>{{ g.caption }}</figcaption>
+      </figure>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. CONTACT ============ -->
+<section id="contact" class="section">
+  <div class="container">
+    <h2 class="section-title reveal">Contact <span class="accent">Me</span></h2>
+    <p class="section-sub reveal">Have a project, a question, or a collaboration in mind? Let's talk.</p>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <p>📧 <strong>Email:</strong> <a href="mailto:castinojoshua588@gmail.com">castinojoshua588@gmail.com</a></p>
+        <p>📘 <strong>Facebook:</strong> Joshua Castino</p>
+        <p>🐙 <strong>GitHub:</strong> <a href="https://github.com/castinojoshua588-eng" target="_blank" rel="noopener">github.com/castinojoshua588-eng</a></p>
+        <p class="muted">📍 Leyte, Philippines</p>
+      </div>
+      <form id="contactForm" class="contact-form glass reveal" novalidate>
+        <label for="cname">Name</label>
+        <input id="cname" name="name" type="text" placeholder="Your name" required>
+        <label for="cemail">Email</label>
+        <input id="cemail" name="email" type="email" placeholder="you@example.com" required>
+        <label for="cmsg">Message</label>
+        <textarea id="cmsg" name="message" rows="5" placeholder="Write your message..." required></textarea>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+        <p id="formStatus" class="form-status" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

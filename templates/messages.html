@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Contact Messages — Joshua Jay Castino{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Contact <span class="accent">Messages</span></h2>
+    <p class="section-sub">Messages sent through the portfolio contact form. Protect this page before deploying publicly.</p>
+    {% if messages %}
+    <div class="messages-list">
+      {% for m in messages %}
+      <article class="message-card glass reveal">
+        <p><strong>{{ m.name }}</strong> &lt;{{ m.email }}&gt;</p>
+        <p>{{ m.message }}</p>
+        <p class="muted small">{{ m.created_at }}</p>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="muted">No messages yet.</p>
+    {% endif %}
+    <p><a href="{{ url_for('index') }}" class="btn btn-outline">&larr; Back to portfolio</a></p>
+  </div>
+</section>
+{% endblock %}
